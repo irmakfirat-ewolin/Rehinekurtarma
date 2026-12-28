@@ -16,7 +16,7 @@ h1,h2,h3,b.c{font-family:var(--hd);font-weight:600;line-height:1.12;margin:0}p{m
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
 svg{display:block;width:100%;height:auto}
 .im{display:block;width:100%;aspect-ratio:1;background:var(--im) 0 0/500% auto #1a201d}.im.por{aspect-ratio:3/4;background-size:400% auto}
-.crop{overflow:hidden;position:relative;background:#1a201d}.crop .im{position:absolute;left:0;top:var(--y,-30%)}
+.crop{overflow:hidden;position:relative;background:#1a201d}.crop .im{position:absolute;left:0;top:var(--y,-30%)}.crop.lo .im{top:auto;bottom:0}
 .app{max-width:760px;margin:auto;padding:calc(env(safe-area-inset-top) + 18px) 14px calc(env(safe-area-inset-bottom) + 96px)}
 .bar{display:flex;align-items:center;gap:8px;margin-bottom:10px}.bar h1{font-size:clamp(18px,5.4vw,25px);flex:1}
 .tb{min-width:44px;height:44px;border-radius:4px;background:var(--pan2);border:1px solid var(--edge);display:grid;place-items:center;padding:0 11px;font-weight:600}
@@ -44,7 +44,7 @@ svg{display:block;width:100%;height:auto}
 .ov{position:fixed;inset:0;background:#050706cc;z-index:10;display:flex;align-items:flex-end;justify-content:center}
 .sh{background:var(--pan);border:1px solid #4a554f;border-bottom:0;width:100%;max-width:620px;max-height:calc(100dvh - env(safe-area-inset-top) - 24px);overflow:auto;border-radius:10px 10px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 18px);display:grid;gap:13px;animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:0}}
 @media(min-width:700px){.ov{align-items:center}.sh{border-radius:10px;border-bottom:1px solid #4a554f}}
-.sh h2{font-size:29px}.big{height:clamp(170px,44vw,250px);margin:-20px -18px 0;flex:none}.big:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 55%,var(--pan))}
+.sh h2{font-size:29px}.sh h2+.mut{margin-top:7px}.big{height:clamp(170px,44vw,250px);margin:-20px -18px 0;flex:none}.big:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 55%,var(--pan))}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .dice{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;padding:6px 0}.die{width:58px;height:58px;border-radius:9px;background:linear-gradient(140deg,#e6dfcd,#b5ad98);display:grid;place-items:center;box-shadow:0 6px 12px #000a,inset 0 -3px #8c8572}.die svg{width:40px}.die.f2{box-shadow:0 0 0 3px #7fb393,0 6px 14px #000a}.die.f1{box-shadow:0 0 0 3px #c9a24c,0 6px 14px #000a}.die.f0{filter:brightness(.62)}.die:disabled{cursor:default}.die.sel{outline:3px solid #fff;outline-offset:4px}.die.new{animation:rl .55s}@keyframes rl{0%{transform:translateY(-60px) rotate(-260deg)}70%{transform:translateY(5px) rotate(14deg)}}
 .out{display:grid;gap:5px}.out div{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:9px 11px;border-radius:4px;border:1px solid #333c37}.out .on{background:var(--bone);border-color:#fff}.out .on *{color:#1c211f}.out b{width:104px;font-size:15px;font-weight:600}
@@ -60,7 +60,7 @@ svg{display:block;width:100%;height:auto}
 <script>
 {
 'use strict';
-const VERSION='3.0';
+const VERSION='3.1';
 /* ===== OYUN MOTORU / SPIEL-ENGINE (ekrandan bağımsız) ===== */
 const ROUNDS=9,TMAX=10,EXTRA=5; /* 7 olay + 1 final olayı, sonra son konuşma */
 /* t gerilim, v puan, rel rehine çıkar, harm rehine kaybı, dem talep aç, raid etkisiz hale getir,
@@ -199,7 +199,7 @@ function dl(e){switch(e[0]){case'acc':return T('Der Komplize übernimmt das Tele
 const CELL={place:0,calm:4,talk:5,ask:6,sign:7,wait:8,note:9,line:10,food:11,friend:12,trade:13,medic:14,plain:15,raid:16,police:17,crowd:18,room:19};
 const EVI={sirens:17,cameras:18,faint:19,power:10,tired:8,ultimatum:15,shot:16,bond:19,trigger:5,quiet:8,family:18,heli:17,escape:7,battery:4,pressure:16,word:6};
 const img=i=>`<i class="im" style="background-position:${i%5*25}% ${(1.66667+(i/5|0))/4.66667*100}%"></i>`;
-const art=(i,c='',y)=>`<div class="crop ${c}" ${y!=null?`style="--y:${y}"`:''}>${img(i)}</div>`;
+const art=(i,c='',y)=>`<div class="crop ${c} ${[9,11,13,14,18,19].includes(i)?'lo':''}" ${y!=null?`style="--y:${y}"`:''}>${img(i)}</div>`;
 const portrait=i=>`<i class="im por" style="background-position:${i*33.3333}% 0"></i>`;
 const pawn=(n,c)=>Array(n).fill(`<svg viewBox="0 0 15 27" aria-hidden="true"><circle cx="7.500" cy="6" r="5" fill="${c}"/><path d="M1 26q0-9 4-14h5q4 5 4 14z" fill="${c}"/><path d="M1 26q0-9 4-14h2q-3 5-3 14z" fill="#fff4"/></svg>`).join('');
 const PIP={1:[[18,18]],2:[[9,9],[27,27]],3:[[9,9],[18,18],[27,27]],4:[[9,9],[27,9],[9,27],[27,27]],5:[[9,9],[27,9],[18,18],[9,27],[27,27]],6:[[9,8],[27,8],[9,18],[27,18],[9,28],[27,28]]};
