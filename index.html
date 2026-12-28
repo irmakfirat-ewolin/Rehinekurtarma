@@ -44,7 +44,7 @@ svg{display:block;width:100%;height:auto}
 .say{position:fixed;z-index:30;pointer-events:none;width:min(340px,calc(100vw - 24px));background:#ece5d3;color:#1c211f;border-radius:16px;padding:14px 16px;box-shadow:0 14px 34px #000d;animation:pop .16s ease-out}.say p{font-style:italic;font-size:18px;line-height:1.36}.say b{font:600 14px var(--hd);color:#7a2119;display:block;margin-bottom:3px}.say:after{content:"";position:absolute;left:var(--ax,50%);bottom:-11px;margin-left:-11px;border:12px solid #0000;border-bottom:0;border-top-color:#ece5d3}.say.dn:after{display:none}@keyframes pop{from{opacity:0;transform:scale(.9) translateY(10px)}}
 .line{font-style:italic;font-size:17px;border-left:0;color:#d8d1bf}
 .hand{display:flex;gap:10px;overflow-x:auto;padding:4px 6px 14px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#4a554f #0000}
-.card{flex:0 0 148px;scroll-snap-align:start;background:#1c2320;border:1px solid #56615b;border-radius:7px;text-align:left;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 6px 14px #000a}
+.card{flex:0 0 166px;scroll-snap-align:start;background:#1c2320;border:1px solid #56615b;border-radius:7px;text-align:left;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 6px 14px #000a}
 .card .crop{height:92px;flex:none}.card .crop:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 45%,#1c2320)}.card h3{font-size:18px;padding:0 10px;min-height:42px;margin-top:-9px;position:relative}.card.adv{border-color:#b04a3c}.card>.row,.card>.pr{margin:0 10px}
 .row{border-top:1px solid #3b4540;padding:5px 0 5px 52px;font-size:14px;line-height:1.2;min-height:32px;position:relative}.row em{position:absolute;left:0;font:600 14px var(--hd);color:var(--mut)}.row .fx{display:block}.card .row:last-of-type{padding-bottom:9px}
 .fx{font-weight:600}.fx.g{color:var(--ok)}.fx.b{color:var(--bad)}.mut{color:var(--mut)}
@@ -72,7 +72,7 @@ svg{display:block;width:100%;height:auto}
 <script>
 {
 'use strict';
-const VERSION='4.0';
+const VERSION='4.1';
 /* ===== OYUN MOTORU / SPIEL-ENGINE (ekrandan bağımsız) ===== */
 const ROUNDS=9,TMAX=10,EXTRA=5; /* 7 olay + 1 final olayı, sonra son konuşma */
 /* t gerilim, v puan, rel rehine çıkar, harm rehine kaybı, dem talep aç, raid etkisiz hale getir,
