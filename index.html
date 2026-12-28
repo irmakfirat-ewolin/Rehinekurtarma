@@ -2,8 +2,8 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#38515c">
-<title>Açık Hat</title>
-<meta name="claude:search" content="Açık Hat / Offene Leitung is an original solo dice and card game about negotiating a hostage crisis by phone. The player picks one of three hostage takers, plays conversation cards, rolls dice and brings people out of a building before the event deck runs out. Dusk-coloured negotiation table with tension track, points track and hostage pool, Turkish and German.">
+<title>Müzakereci</title>
+<meta name="claude:search" content="Müzakereci / Krisenverhandler is an original solo dice and card game about negotiating a hostage crisis by phone. The player picks one of three hostage takers, plays conversation cards, rolls dice and brings people out of a building before the event deck runs out. Dusk-coloured negotiation table with tension track, points track and hostage pool, Turkish and German.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--desk:#38515c;--desk2:#2c424c;--paper:#f4f0e6;--ink:#22303a;--mut:#5b6870;--red:#bf3a2b;--ok:#2d6d5c;--lamp:#f6d58a;--line:#cfc8b8}
@@ -55,7 +55,7 @@ svg{display:block;width:100%;height:auto}
 <script>
 {
 'use strict';
-const VERSION='2.0';
+const VERSION='2.1';
 /* ===== OYUN MOTORU / SPIEL-ENGINE (ekrandan bağımsız) ===== */
 const ROUNDS=9,TMAX=10,EXTRA=5; /* 7 olay + 1 final olayı, sonra son konuşma */
 /* t gerilim, v puan, rel rehine çıkar, harm rehine kaybı, dem talep aç, raid etkisiz hale getir,
@@ -217,10 +217,10 @@ const top=(t,menu)=>`<div class="bar"><h1>${t}</h1>${B('lang',cfg.lang=='de'?'TR
 const rows=c=>CARDS[c].free?`<div class="row">${fxs(CARDS[c].o[0])}</div><div class="row mut">${T('Ohne Wurf','Zar atılmaz')}</div>`:CARDS[c].o.map((o,i)=>`<div class="row"><em>${['0','1','2+'][i]}</em>${fxs(o)}</div>`).join('');
 const outs=(a,on=-1)=>`<div class="out">${a.map((o,i)=>`<div class="${i==on?'on':''}"><b>${[T('Kein Erfolg','Başarı yok'),T('1 Erfolg','1 başarı'),T('2+ Erfolge','2+ başarı')][i]}</b>${fxs(o)}</div>`).join('')}</div>`;
 const bluffOut=d=>{const g=TAKERS[S.tk].dem[d.id].good;return[[['t',3]],[...g,['t',1]],g]};
-function draw(){document.documentElement.lang=cfg.lang;document.title=T('Offene Leitung','Açık Hat');const hs=$('.hand')?.scrollLeft||0;$('#app').innerHTML=S?game():menu();if($('.hand'))$('.hand').scrollLeft=hs;
+function draw(){document.documentElement.lang=cfg.lang;document.title=T('Krisenverhandler','Müzakereci');const hs=$('.hand')?.scrollLeft||0;$('#app').innerHTML=S?game():menu();if($('.hand'))$('.hand').scrollLeft=hs;
 const o=S||ui.sheet?overlay():'',old=$('.sh')?.scrollTop||0,same=$('.sh')?.dataset.k;$('#ov').innerHTML=o?`<div class="ov"><section class="sh" role="dialog" aria-modal="true" data-k="${ui.k}" ${same==ui.k?'style="animation:none"':''}>${o}</section></div>`:'';if(same==ui.k&&$('.sh'))$('.sh').scrollTop=old;
 document.body.style.overflow=o?'hidden':'';put('acikhat.save',S);put('acikhat.cfg',cfg)}
-function menu(){const sv=ui.saved;return top(T('Offene Leitung','Açık Hat'))+`<div class="scene">${scene({...newGame(0),round:3,saved:2,inn:5})}</div>
+function menu(){const sv=ui.saved;return top(T('Krisenverhandler','Müzakereci'))+`<div class="scene">${scene({...newGame(0),round:3,saved:2,inn:5})}</div>
 <p style="margin:12px 0 4px;font-size:18px">${T('Eine Nacht, ein Telefon, ein Gebäude voller Menschen. Du bist die Stimme am anderen Ende. Mit wem sprichst du?','Bir gece, bir telefon, içi insan dolu bir bina. Hattın ucundaki ses sensin. Kiminle konuşacaksın?')}</p>
 ${sv?B('cont',T('Weiterspielen: ','Devam et: ')+TAKERS[sv.tk].name+T(', Runde ',', tur ')+sv.round):''}
 ${TAKERS.map((k,i)=>{const D=DATA[i],w=cfg.stat[k.id]||[0,0];return`<button class="tk" data-a="start" data-i="${i}"><div class="por">${portrait(i)}</div><div><h2>${k.name}, ${k.age}</h2><p class="lv">${L(D.lv)} · ${L(D.place)} · ${k.host} ${T('Geiseln','rehine')}</p><p>${L(D.bio)}</p><p><strong>${L(D.trait)}</strong></p>${w[1]?`<p class="mut">${T(`Gelöst: ${w[0]} von ${w[1]}`,`Çözülen: ${w[1]} oyunda ${w[0]}`)}</p>`:''}</div></button>`}).join('')}
